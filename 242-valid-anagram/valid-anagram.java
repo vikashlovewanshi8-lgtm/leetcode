@@ -1,24 +1,21 @@
 class Solution {
     public boolean isAnagram(String s, String t) {
-        if(s.length()!=t.length()){
+        if(s.length() != t.length()){
             return false;
-        } StringBuilder sb=new StringBuilder(t);
+        }
 
-        for(int i=0; i < s.length(); i++){
-             boolean found = false;
-            for(int j = 0; j < sb.length(); j++){
-                if(s.charAt(i)==sb.charAt(j)){
-                    sb.deleteCharAt(j);
-                    found= true;
-                    break;
-                }
-            }
-            if(found==false){
+        int freq[]=new int[26];
+
+        for(int i = 0; i < s.length(); i++){
+            freq[s.charAt(i)-'a']=freq[s.charAt(i)-'a']+1;
+             freq[t.charAt(i)-'a']=freq[t.charAt(i)-'a']-1;
+        }
+
+        for(int count:freq){
+            if(count!=0){
                 return false;
             }
         }
-        
-            return sb.length()==0;
-        }
-        
+          return true;
+               } 
     }
