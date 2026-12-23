@@ -6,20 +6,21 @@ class Solution {
         if(nums[n-1] > nums[n-2]){return n-1;}
         int low = 1;
         int high = n - 2;
-        int ans=0;
+        
         while(low <= high){
             int mid = (low + high)/2;
             if(nums[mid] > nums[mid-1] && nums[mid] > nums[mid+1]){
-                ans = mid;
-                low++;
-                high--;
+                return mid;
             }
             else if(nums[mid -1]<nums[mid]){
                 low = mid + 1;
-            }else{
+            }else if (nums[mid] > nums[mid+1]){
                 high = mid - 1;
             }
+            else{
+                low=mid+1;
+            }
         }
-        return ans;
+        return -1;
     }
 }
