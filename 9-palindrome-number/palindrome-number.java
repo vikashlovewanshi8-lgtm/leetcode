@@ -12,9 +12,6 @@ class Solution {
             n /=10;
 
         }
-          if(res == x){
-            return true;}
-          
-      return false;  
-    }
+          return res == x;
+             }
 }
